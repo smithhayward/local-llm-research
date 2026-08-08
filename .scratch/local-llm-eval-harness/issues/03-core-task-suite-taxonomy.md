@@ -33,3 +33,7 @@ This feeds the judge rubric ([Judge rubric & calibration design](../issues/07-ju
 
 **Feeds ticket 07** (judge rubric): the four dimensions are the rubric's shared shape across all categories; category headers flag which categories are programmatically checkable vs. purely judged.
 **Feeds the "programmatic scoring mechanics" fog item**: now specifiable given concrete categories — graduated into [Programmatic scoring mechanics for checkable categories](./09-programmatic-scoring-mechanics.md).
+
+## Amendment (2026-08-08)
+
+Resolving [Judge rubric & calibration design](./07-judge-rubric-calibration.md) revisited the four cross-cutting dimensions above, since they'd been picked informally rather than pressure-tested against what a judge model can reliably apply. **Cohesion is retired**, its local-flow sense folded into **Coherence** (the two were too easy for a judge model, especially the weaker local tier, to reliably distinguish). **Intent Adherence is added**: whether a response actually addressed what was asked, distinct from this ticket's programmatically-checkable format compliance. The dimension set is now **Reasoning, Coherence, Semantic Capability, Intent Adherence** — still four, still cross-cutting, still applied uniformly to every category as ticket 07 confirmed. Every other decision in this ticket (category list, coverage convention, authoring format, `suite_version` scoping, core-suite/ad-hoc boundary) stands unchanged.

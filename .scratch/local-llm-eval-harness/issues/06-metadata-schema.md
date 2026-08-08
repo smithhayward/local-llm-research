@@ -91,3 +91,12 @@ Filename on disk: `{timestamp}__{model_id}__{task_id}__{run_id_short}.json` — 
 **Open gap carried to ticket 08 (test-runner architecture)**: whether `gpu_offload` and `moe_expert_offload` can actually be read back from the API after loading, or must be recorded from what was requested — verify empirically, don't assume.
 
 **Amendment (2026-08-08)**: resolving the sampling/determinism policy ticket added two top-level fields to the Generation Record, siblings of `sampling_params`: `trial_group_id` (uuid, shared by Generation Records that differ by exactly one deliberately-controlled factor — e.g. repeated-sample variance or a fixed-vs-as-recommended comparison) and `controls` (a map naming what's varied and its value, e.g. `{"sample_index": 2}`). Every core-suite run is part of a trial group by design (default N=3 samples/task); ad-hoc runs may use it but aren't required to. See [Sampling / determinism policy](./04-sampling-determinism-policy.md) for the full mechanism and the finalized `sampling_params` shape.
+
+**Amendment (2026-08-08)**: resolving [Judge rubric & calibration design](./07-judge-rubric-calibration.md) finalized the Judgment Record's `score`/`rationale` shapes (deferred above) and added a fourth record type:
+
+- `score` is now `{ reasoning, coherence, semantic_capability, intent_adherence }` (1-5 integer Likert each, dimension set per ticket 07's amendment to ticket 03) plus a computed `overall` (weighted average, weights from the owning batch, materialized on the record rather than recomputed).
+- `rationale` stays a single free-text string (holistic, not per-dimension).
+- Judgment Record gains `failure_modes: []`, values from a controlled, frictionlessly-growable vocabulary — empty array when nothing notable.
+- **New Batch record** (`{ batch_id, created_at, cloud_sampling: { strategy, ...params }, weights, notes }`): holds per-batch config for cloud-judge sampling strategy and dimension weighting, both of which turned out to be "depends on the test's purpose" rather than fixed policy. Generation Record gains a sibling `batch_id` field referencing it.
+
+See ticket 07 for the full rationale and the Batch record's default values. File location/naming for `batch.json` (and the rubric/failure-mode-vocabulary content files it implies) is deferred to the repo-layout fog item on the map, same open status as `roster.json`'s file shape.

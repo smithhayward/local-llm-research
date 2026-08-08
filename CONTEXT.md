@@ -1,6 +1,6 @@
 # Local LLM Evaluation Harness
 
-Evaluates and compares locally-run LLMs (via LM Studio) on reasoning, coherence, cohesion, and semantic capability — deliberately not factual-recall correctness. That framing scopes every capability-related term below: this is not a generic knowledge-benchmark project.
+Evaluates and compares locally-run LLMs (via LM Studio) on reasoning, coherence, semantic capability, and intent adherence — deliberately not factual-recall correctness. That framing scopes every capability-related term below: this is not a generic knowledge-benchmark project.
 
 ## Language
 
@@ -47,3 +47,19 @@ _Avoid_: experiment group, variant set
 **Control**:
 Within a Trial Group, the specific factor being deliberately varied (e.g. `sample_index`, `sampling_preset`) and its value for a given Generation Record. A Trial Group with more than one Control is a multi-variate comparison.
 _Avoid_: variable, parameter (too generic — Control specifically means "the thing being deliberately varied for comparison")
+
+**Judged Dimension**:
+One of the four cross-cutting axes a judge scores on every task, regardless of task category: Reasoning, Coherence, Semantic Capability, Intent Adherence. Not task categories themselves — a shared rubric shape applied uniformly across the whole core suite, each scored independently (1-5) on a Judgment Record, rolled up into a weighted `overall`.
+_Avoid_: rubric category, scoring criterion
+
+**Intent Adherence**:
+Whether a response actually addressed what was asked — a Judged Dimension, distinct from the mechanically-checkable format/constraint compliance used for programmatically-scorable task categories.
+_Avoid_: instruction-following (too easily conflated with checkable format compliance, which is a separate scoring path)
+
+**Batch**:
+A group of Generation Records sharing one cloud-judge sampling strategy and one set of Judged Dimension weights, recorded as its own linked record (`batch_id`) rather than repeated on every run.
+_Avoid_: run group, test session, suite (Batch is orthogonal to Run Kind — a batch can mix core-suite and ad-hoc runs)
+
+**Failure Mode Tag**:
+A controlled-vocabulary label on a Judgment Record flagging a specific way a response fell short (e.g. hallucination, format_violation) — captured alongside the numeric score and rationale so cross-model failure patterns are queryable without re-reading prose.
+_Avoid_: error type, issue tag
