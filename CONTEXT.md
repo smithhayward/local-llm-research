@@ -61,5 +61,9 @@ A group of Generation Records sharing one cloud-judge sampling strategy and one 
 _Avoid_: run group, test session, suite (Batch is orthogonal to Run Kind — a batch can mix core-suite and ad-hoc runs)
 
 **Failure Mode Tag**:
-A controlled-vocabulary label on a Judgment Record flagging a specific way a response fell short (e.g. hallucination, format_violation) — captured alongside the numeric score and rationale so cross-model failure patterns are queryable without re-reading prose.
+A controlled-vocabulary label on a Judgment Record or Check Record flagging a specific way a response fell short (e.g. hallucination, format_violation) — captured alongside the numeric score and rationale so cross-model failure patterns are queryable without re-reading prose. One shared vocabulary across both record types, not separate lists.
 _Avoid_: error type, issue tag
+
+**Check Record**:
+A deterministic, judge-agnostic record of whether a Generation Record's response passed its task's declared programmatic checks (e.g. format/constraint compliance, final-answer match) — linked to the Generation Record by `run_id`, produced unconditionally alongside (not instead of) Judgment Records for any task that declares checks. Supplements judged scoring rather than gating or replacing it; the two are scored fully independently.
+_Avoid_: programmatic score, format check (too narrow — covers both constraint-checking and answer-matching)

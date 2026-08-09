@@ -100,3 +100,9 @@ Filename on disk: `{timestamp}__{model_id}__{task_id}__{run_id_short}.json` — 
 - **New Batch record** (`{ batch_id, created_at, cloud_sampling: { strategy, ...params }, weights, notes }`): holds per-batch config for cloud-judge sampling strategy and dimension weighting, both of which turned out to be "depends on the test's purpose" rather than fixed policy. Generation Record gains a sibling `batch_id` field referencing it.
 
 See ticket 07 for the full rationale and the Batch record's default values. File location/naming for `batch.json` (and the rubric/failure-mode-vocabulary content files it implies) is deferred to the repo-layout fog item on the map, same open status as `roster.json`'s file shape.
+
+**Amendment (2026-08-08)**: resolving [Programmatic scoring mechanics for checkable categories](./09-programmatic-scoring-mechanics.md) added a fifth record type:
+
+- **Check Record** (`{ check_id, run_id, timestamp, checks: [{ name, passed, detail, failure_mode }], all_passed }`) — one per Generation Record whose task declares at least one programmatic check (Constrained instruction-following, Multi-step reasoning), linked by `run_id` like a Judgment Record but judge-agnostic (no `judge` field — a deterministic check has no judge identity). `all_passed` is a materialized aggregate, same derived-field pattern as Judgment Record's `overall`. `failure_mode` on a failed check draws from the same controlled vocabulary as Judgment Record's `failure_modes` — no separate list.
+
+See ticket 09 for the full rationale, the per-category check mechanics, and why this is a separate record type rather than a field on Judgment Record.
