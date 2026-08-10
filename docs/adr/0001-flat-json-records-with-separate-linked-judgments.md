@@ -16,3 +16,7 @@ The evaluation harness needs run data that's both git-diffable/auditable and abl
 ## Consequences
 
 Any tooling built on top of these records must treat the flat JSON files as authoritative and the SQLite (or later) index as derived. Aggregation/analysis logic should always be able to rebuild its index from the flat files alone, with no information loss if the index is deleted.
+
+## Amendment (2026-08-09)
+
+The Local LLM Evaluation Harness effort (`.scratch/local-llm-eval-harness/`) redrew its destination on 2026-08-08 to drop the query/index layer described above from that effort's scope entirely — see the map's Notes and Out-of-scope sections. This ADR's core decision (flat files as canonical, immutable source of truth; generation and judgment kept as separate linked records) still stands and is unaffected. Only the "a swappable query/index layer... is built over these files for analysis" clause is superseded for that effort — no index is being built there at all, not even a swappable one. A future effort that does design an index/query layer over the accumulated corpus should still treat flat files as authoritative and the index as derived/rebuildable, per this ADR's original consequences.

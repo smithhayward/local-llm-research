@@ -13,7 +13,7 @@ The identifier shared by every quantization variant of the same underlying model
 _Avoid_: model family, base model (as a bare noun — use Base Model ID)
 
 **Architecture Type**:
-Whether a model is dense (every parameter active on every token) or MoE (mixture-of-experts — only a subset of parameters active per token). Derived automatically from whether the model's parameter count is expressed as a single figure or a total/active pair.
+Whether a model is dense (every parameter active on every token) or MoE (mixture-of-experts — only a subset of parameters active per token). Derived automatically from whether the model's parameter count is expressed as a single figure or a total/active pair, with a manual override when that shape doesn't parse cleanly.
 _Avoid_: model type, MoE flag
 
 **Total Params / Active Params**:

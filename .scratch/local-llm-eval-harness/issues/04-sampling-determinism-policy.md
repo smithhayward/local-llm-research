@@ -41,3 +41,7 @@ What must be held constant across models for a comparison to be considered fair 
 Plus two new top-level fields on the Generation Record (siblings of `sampling_params`, not nested inside it): `trial_group_id` (uuid) and `controls` (map, as above).
 
 **Exact numeric defaults per category** (actual temperature/top_p/max_tokens/stop-sequence/system-prompt values for each of the five categories) are suite-authoring content, not this ticket's job to enumerate — set when each category's markdown file is written, per the taxonomy ticket's format. General guidance to carry forward: lower temperature suits Multi-step Reasoning and Constrained Instruction-Following (stability matters more there); moderate-to-higher temperature suits Long-form Generation and Ambiguity & Nuance Resolution (expressiveness matters more there).
+
+## Amendment (2026-08-09)
+
+Clarifying, not changing, the Trial Group mechanism: a `controls` entry can represent one *conceptual* factor even when that factor changes several underlying settings together — e.g. `{"sampling_preset": "as_recommended"}` may shift temperature, top_p, and other sampling fields all at once, and `{"quantization": "Q4_K_M"}` swaps the entire model file. Both are still "exactly one deliberately-varied factor" in Trial Group terms as long as everything outside that factor (prompt, task, deployment config unrelated to the swap) stays fixed — the rule is about how many *decisions* differ between records, not how many *fields* change as a consequence of that one decision.

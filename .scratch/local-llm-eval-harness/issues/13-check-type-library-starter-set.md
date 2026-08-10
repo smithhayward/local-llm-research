@@ -54,3 +54,7 @@ checks:
 - `final_answer_match` numeric comparison: comma/thousands-separator normalization, currency/unit stripping, fraction parsing (`"1/2"` vs `"0.5"`), rounding/precision tolerance beyond float noise, multiple acceptable answers.
 
 **Extension path and code location: unchanged from prior tickets, nothing new to add.** Ticket 09 already fixed the extension rule (reusing an existing type is a pure markdown append; a genuinely new *kind* of check requires touching code). Where the check-type library's code itself lives isn't specified here because it isn't in scope yet — per the map's Destination, this whole effort is a spec, with implementation (including this library's actual code) happening in a later effort; ticket 12's repo-layout tree accordingly has no entry for it.
+
+## Amendment (2026-08-09)
+
+Resolving [Final-answer extraction core grammar](./26-final-answer-extraction-grammar.md) pins down `final_answer_match`'s extraction mechanism precisely: trailing blank lines are stripped first, then the last non-empty line must start (case-insensitively) with the `Answer:` marker; everything after it on that line, trimmed of surrounding whitespace only (no punctuation stripping), is the captured value. See ticket 26 for the full grammar and rationale.

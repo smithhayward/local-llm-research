@@ -106,3 +106,28 @@ See ticket 07 for the full rationale and the Batch record's default values. File
 - **Check Record** (`{ check_id, run_id, timestamp, checks: [{ name, passed, detail, failure_mode }], all_passed }`) — one per Generation Record whose task declares at least one programmatic check (Constrained instruction-following, Multi-step reasoning), linked by `run_id` like a Judgment Record but judge-agnostic (no `judge` field — a deterministic check has no judge identity). `all_passed` is a materialized aggregate, same derived-field pattern as Judgment Record's `overall`. `failure_mode` on a failed check draws from the same controlled vocabulary as Judgment Record's `failure_modes` — no separate list.
 
 See ticket 09 for the full rationale, the per-category check mechanics, and why this is a separate record type rather than a field on Judgment Record.
+
+## Amendment (2026-08-09)
+
+Reviewing this ticket's schema against a spec-readiness pass surfaced two small gaps, both fixed in place rather than via a new ticket since neither changes a decision already made, only fills a gap in how it was recorded:
+
+- **`architecture_type` gains an `architecture_type_source: "auto" | "manual"` field**, matching the escape-hatch pattern already used for `base_model_id_source` and `params_source`. `architecture_type` is derived the same way those are (auto-parsed from `params_string`'s shape) and needs the same manual-override path for the case where that shape doesn't parse cleanly — there was no principled reason it was left without one.
+- **`performance` fields are passed through as returned by the LM Studio API, not synthesized** — a field LM Studio omits from a given response is recorded as absent/`null` on the Generation Record rather than defaulted to `0` or fabricated. The placeholder `0` values in this ticket's example JSON are illustrative, not a claim that every field is always populated.
+
+`CONTEXT.md`'s Architecture Type entry is updated to mention the override, matching Base Model ID's existing phrasing.
+
+## Amendment (2026-08-09)
+
+Resolving [`schema_version` on the four event record types](./29-schema-version-field.md) adds a `schema_version` field (flat integer, starting at `1`) to each of the four record types defined/amended above: Generation, Judgment, Check, and Batch. Each type's version is independent — bumped only on a breaking change to that specific type's shape (field removed, renamed, retyped, or newly made required), never on purely additive optional fields. `registry.json`/`roster.json` are explicitly excluded, unchanged from ticket 14's existing decision. See ticket 29 for the full rationale.
+
+## Amendment (2026-08-09)
+
+Resolving [Filename short-ID collision policy](./22-filename-short-id-collision-policy.md) pins down the Generation Record filename's `run_id_short` segment: the first 8 hex characters of `run_id`. On a write-time collision, the filename falls back to the full `run_id` for that write (detected via the existing atomic temp-file-then-rename mechanism). See ticket 22 for the full rationale.
+
+## Amendment (2026-08-09)
+
+Resolving [Local judge selection + rubric/failure-vocab versioning](./24-local-judge-selection-rubric-versioning.md) adds two fields to the Judgment Record: `rubric_version` and `failure_vocab_version` (separate flat integers, each bumped on any edit to `judging/rubric.md`/`judging/failure-modes.md` respectively — not just breaking changes, since even a wording tweak can change how a judge scores). See ticket 24 for the full rationale.
+
+## Amendment (2026-08-09)
+
+Resolving [Check-execution errors vs. failed checks](./25-check-errors-vs-failed-checks.md) adds an `errored: bool` field to each Check Record entry (sibling to `passed`), for the rare case where a check's own execution throws an unexpected exception rather than running to a pass/fail determination. When `errored: true`: `passed` is `null`, `detail` holds `{error_message}` in place of `{expected, actual}`, and `failure_mode` isn't set. `all_passed` is `false` if any entry errored. See ticket 25 for the full rationale.

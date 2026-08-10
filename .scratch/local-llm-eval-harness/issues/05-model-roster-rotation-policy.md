@@ -35,3 +35,7 @@ Given what's feasible on this hardware ([Hardware / model feasibility](./02-hard
 No open-slot list is persisted anywhere; open-slot membership is fully derivable from the registry plus `run_kind: core-suite` Generation Records that aren't the current (or a past) anchor for their tier.
 
 **Carried forward**: `roster.json`'s exact file shape/field-level schema isn't fully speced by this ticket — only its purpose and contents are locked in. [Whether/how project-specific agent skills should wrap roster/registry/test-runner operations (vs. deterministic scripts)](./10-agent-skills-vs-scripts-for-tooling.md) is a related but separate open question, deferred to ticket 10.
+
+## Amendment (2026-08-09)
+
+Clarifying, not changing, this ticket's promotion rule: **"outperforms" is deliberately not an algorithmic threshold.** Promotion is a human-confirmed mutation exercised through [Agent skills vs. deterministic scripts for harness tooling](./10-agent-skills-vs-scripts-for-tooling.md)'s confirm-then-run gate — the operator decides an open-slot model has outperformed the current anchor and triggers the promotion script themselves. No comparison rule, evidence threshold, or automated eligibility check is being deferred to a future ticket; there isn't one to write, by design.
